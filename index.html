@@ -72,6 +72,17 @@ footer{background:var(--dark);color:#efe3cb;padding:14vh 5vw 8vh;text-align:left
 footer .big{font-size:clamp(30px,6vw,68px);line-height:1.5}
 footer .small{margin-top:36px;font-size:13px;color:#b9a583}
 .note{font-size:12px;color:#8a7554;margin-top:14px}
+
+.schedule{max-width:860px;margin-top:10px}
+.schedule .row{display:grid;grid-template-columns:9.5em 1fr auto;gap:18px;align-items:baseline;padding:18px 4px;border-top:1px solid var(--line)}
+.schedule .row:last-child{border-bottom:1px solid var(--line)}
+.schedule .date{font-size:20px;color:var(--brown);white-space:nowrap}
+.schedule .date small{font-size:13px;color:var(--amber);margin-left:6px}
+.schedule .title{font-size:18px}
+.schedule .time{font-size:14px;color:#7a6248;white-space:nowrap}
+.schedule .row.today{background:#fbf6ea;border-left:3px solid var(--amber);padding-left:16px}
+.schedule .row.past{opacity:.42}
+@media(max-width:700px){.schedule .row{grid-template-columns:7.5em 1fr}.schedule .time{grid-column:2}}
 </style>
 </head>
 <body>
@@ -79,7 +90,7 @@ footer .small{margin-top:36px;font-size:13px;color:#b9a583}
   <div class="logo">bar moja</div>
   <nav>
     <a href="#about">店について</a><a href="#days">こんな日</a><a href="#member">店の人</a>
-    <a href="#join">一日店長</a><a href="#access">アクセス</a><a href="#faq">よくある質問</a>
+    <a href="#join">一日店長</a><a href="#schedule">今月の予定</a><a href="#access">アクセス</a><a href="#faq">よくある質問</a>
   </nav>
 </header>
 
@@ -147,6 +158,26 @@ footer .small{margin-top:36px;font-size:13px;color:#b9a583}
     <div class="step"><div class="no">3</div><h3>当日、開ける</h3><p>店の使い方は当日お伝えします。終わったら、また次の誰かの日になります。</p></div>
   </div>
 </div></section>
+
+
+<section id="schedule"><div class="wrap">
+  <div class="en">Schedule</div>
+  <div class="jp">今月の予定（2026年12月）</div>
+  <div class="schedule">
+    <div class="row" data-date="2026-12-15"><div class="date">12月15日<small>火</small></div><div class="title">まいかい花</div><div class="time"></div></div>
+    <div class="row" data-date="2026-12-16"><div class="date">12月16日<small>水</small></div><div class="title">まいかい花</div><div class="time"></div></div>
+    <div class="row" data-date="2026-12-19"><div class="date">12月19日<small>土</small></div><div class="title">読書会</div><div class="time">11:00〜16:00</div></div>
+    <div class="row" data-date="2026-12-20"><div class="date">12月20日<small>日</small></div><div class="title">常筆文芸部WEBエディタ体験会／M1バー</div><div class="time">11:00〜16:00／15:00開始</div></div>
+    <div class="row" data-date="2026-12-22"><div class="date">12月22日<small>火</small></div><div class="title">初見歓迎バー</div><div class="time"></div></div>
+    <div class="row" data-date="2026-12-25"><div class="date">12月25日<small>金</small></div><div class="title">プラモバー</div><div class="time">20:00〜23:00</div></div>
+    <div class="row" data-date="2026-12-27"><div class="date">12月27日<small>日</small></div><div class="title">有馬記念！競馬カフェ</div><div class="time">12:00〜16:00</div></div>
+    <div class="row" data-date="2026-12-30"><div class="date">12月30日<small>水</small></div><div class="title">BT、フゥムの大反省会2026</div><div class="time">17:00〜23:00</div></div>
+  </div>
+  <p class="note">予定は変わることがあります。最新の情報はInstagramやThreadsで確認してください。</p>
+</div></section>
+<script>
+(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('.schedule .row[data-date]').forEach(function(r){var d=new Date(r.dataset.date+'T00:00:00');if(d<t)r.classList.add('past');else if(d.getTime()===t.getTime())r.classList.add('today');});})();
+</script>
 
 <section id="access"><div class="wrap">
   <div class="en">Access</div>
