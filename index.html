@@ -139,6 +139,34 @@ footer .small{margin-top:24px;font-size:13px;color:#b9a583}
   footer{padding:80px 6vw 48px}
   .hero-text{padding-left:72px;padding-right:6vw}
 }
+
+/* イベントバーの説明と予定表のメリハリ（2026-12-16） */
+.system{padding-top:40px;padding-bottom:8px}
+.system-box{border:1px solid var(--line);background:#fbf6ea;border-radius:8px;padding:24px clamp(20px,4vw,36px)}
+.system-box h2{font-size:clamp(22px,3vw,30px);color:var(--brown);line-height:1.4;margin-bottom:8px}
+.system-box>p{font-size:16px;max-width:46em}
+.system-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.system-point{border-top:2px solid var(--amber);padding-top:10px}
+.system-point h3{font-size:16px;color:var(--brown);margin-bottom:2px}
+.system-point p{font-size:14px;line-height:1.7}
+@media(max-width:800px){.system-points{grid-template-columns:1fr}}
+.schedule-block{margin-top:8px}
+.schedule-label{display:inline-block;font-size:13px;letter-spacing:.25em;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.week-block .schedule-label{background:var(--brown);color:#fbf6ea}
+.month-block{margin-top:48px;background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:22px clamp(16px,3vw,28px)}
+.month-block .schedule-label{background:transparent;border:1px solid var(--brown);color:var(--brown)}
+.schedule-week{gap:12px}
+.schedule-week .row{background:#fbf6ea;border:1px solid var(--line);border-radius:8px;padding:16px 18px;align-content:start}
+.schedule-week .row:last-child{border-bottom:1px solid var(--line)}
+.schedule-week .date{font-size:20px}
+.schedule-week .title{font-size:18px;font-weight:600}
+.schedule-week .row.today{border:2px solid var(--amber);background:#fff8e8}
+.schedule-month{column-gap:44px;margin-top:2px}
+.schedule-month .row{padding:7px 2px}
+.schedule-month .date{font-size:15px}
+.schedule-month .title{font-size:15px}
+.schedule-month .time{font-size:13px}
+.members{grid-template-columns:minmax(0,560px)}
 </style>
 </head>
 <body>
@@ -157,6 +185,19 @@ footer .small{margin-top:24px;font-size:13px;color:#b9a583}
     <p>江古田の地下にある、小さいイベントバーです。決まった形がありません。その日に立つ人で、店の顔が変わります。理由がなくても、いてもいい場所を目指しています。目指しているだけで、完成はしていません。</p>
   </div>
 </div>
+
+
+<section class="system" id="system"><div class="wrap">
+  <div class="system-box">
+    <h2>イベントバーって、どういう店？</h2>
+    <p>日ごとに、立つ人とテーマが変わる店です。読書会やお茶の日もあれば、何もない通常営業の日もあります。店は同じ地下室でも、その日の姿は日替わりです。来る前に、下の予定表でその日が何の日か確認してください。</p>
+    <div class="system-points">
+      <div class="system-point"><h3>日替わりの店</h3><p>その日に立つ人で、テーマも雰囲気も変わります。</p></div>
+      <div class="system-point"><h3>入れる日は日による</h3><p>参加しなくても入れる日と、その企画だけの日があります。予定表とSNSのお知らせを見てください。</p></div>
+      <div class="system-point"><h3>一日店長もできる</h3><p>自分のテーマで、一日だけ店を開けることもできます。まずは相談からどうぞ。</p></div>
+    </div>
+  </div>
+</div></section>
 
 <section id="about"><div class="wrap split">
   <div>
@@ -197,8 +238,10 @@ footer .small{margin-top:24px;font-size:13px;color:#b9a583}
 
 <section id="schedule"><div class="wrap">
   <div class="en">Schedule</div>
+  <div class="schedule-block week-block">
+  <span class="schedule-label">近い予定</span>
   <div class="jp">今週の予定（12月15日〜21日）</div>
-  <div class="schedule">
+  <div class="schedule schedule-week">
     <div class="row" data-date="2026-12-15"><div class="date">12月15日<small>火</small></div><div class="title">まいかい花</div><div class="time"></div></div>
     <div class="row" data-date="2026-12-16"><div class="date">12月16日<small>水</small></div><div class="title">まいかい花</div><div class="time"></div></div>
     <div class="row" data-date="2026-12-17"><div class="date">12月17日<small>木</small></div><div class="title">通常営業</div><div class="time"></div></div>
@@ -207,8 +250,11 @@ footer .small{margin-top:24px;font-size:13px;color:#b9a583}
     <div class="row" data-date="2026-12-20"><div class="date">12月20日<small>日</small></div><div class="title">常筆文芸部WEBエディタ体験会／M1バー</div><div class="time">11:00〜16:00／15:00開始</div></div>
     <div class="row" data-date="2026-12-21"><div class="date">12月21日<small>月</small></div><div class="title">通常営業</div><div class="time"></div></div>
   </div>
-  <div class="jp" style="margin-top:56px">今月の予定（2026年12月）</div>
-  <div class="schedule">
+  </div>
+  <div class="schedule-block month-block">
+  <span class="schedule-label">先の予定を一覧で</span>
+  <div class="jp">今月の予定（2026年12月）</div>
+  <div class="schedule schedule-month">
     <div class="row" data-date="2026-12-15"><div class="date">12月15日<small>火</small></div><div class="title">まいかい花</div><div class="time"></div></div>
     <div class="row" data-date="2026-12-16"><div class="date">12月16日<small>水</small></div><div class="title">まいかい花</div><div class="time"></div></div>
     <div class="row" data-date="2026-12-19"><div class="date">12月19日<small>土</small></div><div class="title">読書会</div><div class="time">11:00〜16:00</div></div>
@@ -217,6 +263,7 @@ footer .small{margin-top:24px;font-size:13px;color:#b9a583}
     <div class="row" data-date="2026-12-25"><div class="date">12月25日<small>金</small></div><div class="title">プラモバー</div><div class="time">20:00〜23:00</div></div>
     <div class="row" data-date="2026-12-27"><div class="date">12月27日<small>日</small></div><div class="title">有馬記念！競馬カフェ</div><div class="time">12:00〜16:00</div></div>
     <div class="row" data-date="2026-12-30"><div class="date">12月30日<small>水</small></div><div class="title">BT、フゥムの大反省会2026</div><div class="time">17:00〜23:00</div></div>
+  </div>
   </div>
   <p class="note">予定は変わることがあります。最新の情報はInstagramやThreadsで確認してください。</p>
 </div></section>
@@ -263,10 +310,8 @@ footer .small{margin-top:24px;font-size:13px;color:#b9a583}
   <div class="en">Member</div>
   <div class="jp">店の人</div>
   <div class="members">
-    <div class="member"><div class="role">店長</div><h3>フゥム（満石圭）</h3>
+    <div class="member"><div class="role">店長</div><h3>フゥム</h3>
       <p>昼は清掃の現場で働き、夜はこの店にいます。文章を書くのが目標で、店も文章も、居場所を開け続けるためのものです。バーテンダー向きではないと自覚していますが、続けることだけはやっています。</p></div>
-    <div class="member"><div class="role">副店長</div><h3>ブラとと</h3>
-      <p>2027年1月9日から副店長に就任予定です。mojaを、共に老いていくコミュニティにしたいと言っています。私より、店の先のことを考えているかもしれません。</p></div>
   </div>
 </div></section>
 
