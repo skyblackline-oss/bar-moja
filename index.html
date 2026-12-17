@@ -1757,6 +1757,7 @@
     .month-row .month-time { color: var(--ink-soft); font-size: 0.86rem; white-space: nowrap; }
     .month-row.is-past, .ticket-card.is-past { opacity: 0.55; }
     .month-row.is-today { background-color: var(--bordeaux-soft); box-shadow: inset 3px 0 0 var(--bordeaux); }
+    .month-today-badge { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--bordeaux); border-radius: 2px; background-color: var(--bordeaux); color: var(--kinari); font-size: 0.72rem; letter-spacing: 0.08em; vertical-align: 1px; white-space: nowrap; }
     @media (max-width: 560px) {
       .month-row { grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; padding: 12px; }
       .month-row .month-time { grid-column: 2; }
@@ -2013,10 +2014,10 @@
             </div>
           </article>
 
-          <article class="ticket-card ticket-card--today" data-kind="event" data-date="2026-12-16">
+          <article class="ticket-card" data-kind="event" data-date="2026-12-16">
             <div class="ticket-stub">
               <span class="ticket-date">12月16日（水）</span>
-              <span class="ticket-badge ticket-badge--today">今日</span>
+              <span class="ticket-badge ticket-badge--event">イベント</span>
             </div>
             <div class="ticket-body">
               <h3 class="ticket-title">まいかい花</h3>
@@ -2520,14 +2521,43 @@
         });
       });
 
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
+      // 「今日」は閲覧日のAsia/Tokyoの日付で判定し、バッジの文字も移す
+      const todayStr = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
       document.querySelectorAll("[data-date]").forEach(function (item) {
-        const date = new Date(item.getAttribute("data-date") + "T00:00:00");
-        item.classList.toggle("is-past", date < today);
-        item.classList.toggle("is-today", date.getTime() === today.getTime());
+        const dateStr = item.getAttribute("data-date");
+        const isToday = dateStr === todayStr;
+        item.classList.toggle("is-past", dateStr < todayStr);
+        item.classList.toggle("is-today", isToday);
         if (item.classList.contains("ticket-card")) {
-          item.classList.toggle("ticket-card--today", date.getTime() === today.getTime());
+          item.classList.toggle("ticket-card--today", isToday);
+          const badge = item.querySelector(".ticket-badge");
+          if (badge) {
+            if (!badge.dataset.originalText) {
+              badge.dataset.originalText = badge.textContent;
+              badge.dataset.originalClass = badge.className;
+            }
+            if (isToday) {
+              badge.textContent = "今日";
+              badge.className = "ticket-badge ticket-badge--today";
+            } else {
+              badge.textContent = badge.dataset.originalText;
+              badge.className = badge.dataset.originalClass;
+            }
+          }
+        }
+        if (item.classList.contains("month-row")) {
+          const existing = item.querySelector(".month-today-badge");
+          if (isToday && !existing) {
+            const label = document.createElement("span");
+            label.className = "month-today-badge";
+            label.textContent = "今日";
+            const dateEl = item.querySelector(".month-date");
+            if (dateEl) dateEl.appendChild(label);
+          } else if (!isToday && existing) {
+            existing.remove();
+          }
         }
       });
 
