@@ -830,21 +830,11 @@
     }
 
 
-    /* イベンター紹介 */
-    .eventer-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 760px) { .eventer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
-    @media (min-width: 1024px) { .eventer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .eventer-card { background-color: var(--kinari); border: 1px solid var(--rule); border-top: 3px solid var(--brass); border-radius: var(--radius-sm); padding: 20px 22px; box-shadow: var(--shadow-paper); display: flex; flex-direction: column; gap: 8px; }
-    .eventer-card--sage { border-top-color: var(--muted-green); }
-    .eventer-card--bordeaux { border-top-color: var(--bordeaux); }
-    .eventer-card--bluegray { border-top-color: var(--blue-gray); }
-    .eventer-card--sumi { border-top-color: var(--sumi); }
-    .eventer-event { font-size: 0.76rem; letter-spacing: 0.1em; color: var(--bordeaux); }
-    .eventer-card h3 { margin: 0; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.4; color: var(--sumi); }
-    .eventer-card p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); line-height: 1.8; flex: 1; }
-    .eventer-x { align-self: flex-start; font-size: 0.86rem; color: var(--bordeaux); border-bottom: 1px solid var(--brass-line); padding-bottom: 2px; }
-    .eventer-x:hover { color: var(--sumi); border-bottom-color: var(--sumi); }
-    .eventer-note { margin: 20px 0 0; font-size: 0.88rem; color: var(--ink-muted); }
+    /* 今週の予定カード内のイベンター表示 */
+    .ticket-eventer { margin: 2px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 0.86rem; color: var(--ink-muted); line-height: 1.7; }
+    .ticket-eventer-name { color: var(--sumi); }
+    .ticket-eventer a { color: var(--bordeaux); border-bottom: 1px solid var(--brass-line); padding-bottom: 1px; white-space: nowrap; }
+    .ticket-eventer a:hover { color: var(--sumi); border-bottom-color: var(--sumi); }
 
     /* 3. 近い予定 (Ticket / Calendar stub style) */
     .schedule-controls {
@@ -2006,54 +1996,6 @@
     </section>
 
 
-    <!-- イベンター紹介 -->
-    <section class="section section--greige" id="eventers">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-index" aria-hidden="true">催しを開く人たち</span>
-          <h2 class="section-title">イベンター紹介</h2>
-          <p class="section-lead">mojaの姿は、その日に催しを開く人で変わります。ここでは、店で催しを開いている人たちを紹介します。気になる人がいたら、その人の日に覗きに来てください。</p>
-        </div>
-
-        <div class="eventer-grid">
-          <article class="eventer-card eventer-card--sage">
-            <span class="eventer-event">茶見世まいかい花</span>
-            <h3>玫瑰花茶館（薔薇さん）</h3>
-            <p>お茶の日「茶見世まいかい花」を開いています。お酒が主役じゃない日で、お茶の湯気と一緒に一息つけます。銀細工のアクセサリーが並ぶこともあります。</p>
-            <a class="eventer-x" href="https://x.com/maikaika_cha" target="_blank" rel="noopener noreferrer">𝕏 @maikaika_cha</a>
-          </article>
-
-          <article class="eventer-card eventer-card--sumi">
-            <span class="eventer-event">プラモバー</span>
-            <h3>がんだむちゃん</h3>
-            <p>プラモデルを持ち寄って作る「プラモバー」の主催です。手を動かしながら、作りかけの話や完成の話で盛り上がる日です。</p>
-            <a class="eventer-x" href="https://x.com/cortlove4" target="_blank" rel="noopener noreferrer">𝕏 @cortlove4</a>
-          </article>
-
-          <article class="eventer-card eventer-card--bluegray">
-            <span class="eventer-event">資格勉強バー</span>
-            <h3>ブラとと（ブラックととろ）</h3>
-            <p>資格の勉強が好きで、「資格勉強バー」でカウンターに立つことがあります。勉強する人も、ただ一杯飲みに来た人も、そのままいられる日です。</p>
-            <a class="eventer-x" href="https://x.com/btororotororo" target="_blank" rel="noopener noreferrer">𝕏 @btororotororo</a>
-          </article>
-
-          <article class="eventer-card eventer-card--bordeaux">
-            <span class="eventer-event">常筆文芸部WEBエディタ体験会</span>
-            <h3>ハルトマン</h3>
-            <p>文章を書くためのWEBエディタを試せる体験会を開きました。部誌や既刊の販売もあり、書く人の集まる日になりました。</p>
-            <a class="eventer-x" href="https://x.com/yoidorehrt" target="_blank" rel="noopener noreferrer">𝕏 @yoidorehrt</a>
-          </article>
-
-          <article class="eventer-card">
-            <span class="eventer-event">闇の工藤の一日店長</span>
-            <h3>闇の工藤</h3>
-            <p>「中二病がいるバー」を掲げて一日店長を務めます。いつもの店とは少し違う空気になる日です。</p>
-          </article>
-        </div>
-
-        <p class="eventer-note">ほかにも、読書会や競馬カフェ、確定申告バーなど、その日ごとの催しがあります。催しを開く人は増えたり変わったりするので、最新は予定表とSNSでご確認ください。</p>
-      </div>
-    </section>
 
     <!-- 3. 近い予定 -->
     <section class="section section--greige" id="schedule">
@@ -2071,6 +2013,13 @@
           <button type="button" class="filter-btn" data-filter="normal" aria-pressed="false">通常営業</button>
         </div>
 
+        <!-- イベンター対応表（週次自動更新用）：今週の予定カードには、別欄を作らず、その日の催しのイベンター名と確認済み𝕏リンクをカード内に組み込むこと。確認できない主催者は推測で入れない。
+          茶見世まいかい花／玫瑰花茶館（薔薇さん）／𝕏 @maikaika_cha https://x.com/maikaika_cha
+          プラモバー／がんだむちゃん／𝕏 @cortlove4 https://x.com/cortlove4
+          資格勉強バー／ブラとと（ブラックととろ）／𝕏 @btororotororo https://x.com/btororotororo
+          常筆文芸部WEBエディタ体験会／ハルトマン／𝕏 @yoidorehrt https://x.com/yoidorehrt
+          闇の工藤の一日店長／闇の工藤／𝕏リンクなし
+        -->
         <!-- SCHEDULE:WEEK:START -->
         <div class="ticket-grid" id="scheduleList">
           <article class="ticket-card" data-kind="closed" data-date="2026-12-21">
@@ -2092,6 +2041,7 @@
             <div class="ticket-body">
               <h3 class="ticket-title">茶見世　まいかい花</h3>
               <p class="ticket-note">お茶の日の営業です（企画・お茶）17:00〜</p>
+              <p class="ticket-eventer">イベンター：<span class="ticket-eventer-name">玫瑰花茶館（薔薇さん）</span> <a href="https://x.com/maikaika_cha" target="_blank" rel="noopener noreferrer">𝕏 @maikaika_cha</a></p>
             </div>
           </article>
 
@@ -2103,6 +2053,7 @@
             <div class="ticket-body">
               <h3 class="ticket-title">茶見世　まいかい花</h3>
               <p class="ticket-note">お茶の日の営業です（企画・お茶）12:00〜0:00</p>
+              <p class="ticket-eventer">イベンター：<span class="ticket-eventer-name">玫瑰花茶館（薔薇さん）</span> <a href="https://x.com/maikaika_cha" target="_blank" rel="noopener noreferrer">𝕏 @maikaika_cha</a></p>
             </div>
           </article>
 
@@ -2114,6 +2065,7 @@
             <div class="ticket-body">
               <h3 class="ticket-title">茶見世　まいかい花</h3>
               <p class="ticket-note">お茶の日の営業です（企画・お茶）12:00〜19:00</p>
+              <p class="ticket-eventer">イベンター：<span class="ticket-eventer-name">玫瑰花茶館（薔薇さん）</span> <a href="https://x.com/maikaika_cha" target="_blank" rel="noopener noreferrer">𝕏 @maikaika_cha</a></p>
             </div>
           </article>
 
@@ -2125,6 +2077,7 @@
             <div class="ticket-body">
               <h3 class="ticket-title">プラモバー</h3>
               <p class="ticket-note">20:00〜23:00</p>
+              <p class="ticket-eventer">イベンター：<span class="ticket-eventer-name">がんだむちゃん</span> <a href="https://x.com/cortlove4" target="_blank" rel="noopener noreferrer">𝕏 @cortlove4</a></p>
             </div>
           </article>
 
