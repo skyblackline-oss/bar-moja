@@ -1782,6 +1782,58 @@
       .month-row { grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; padding: 12px; }
       .month-row .month-time { grid-column: 2; }
     }
+  
+    /* 店Threads最新投稿（営業時間・料金の直下） */
+    .threads-latest {
+      background-color: var(--kinari);
+      padding: 28px 0 8px;
+    }
+    .threads-latest-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+    .threads-latest-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--sumi);
+      margin: 0;
+    }
+    .threads-latest-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--bordeaux);
+      white-space: nowrap;
+    }
+    .threads-latest-box {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .threads-latest-box .text-post-media {
+      margin: 0 auto !important;
+    }
+    .threads-latest-fallback {
+      display: block;
+      padding: 28px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--sumi);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .threads-latest-fallback small {
+      display: block;
+      margin-top: 6px;
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
   </style>
 </head>
 <body>
@@ -1907,6 +1959,20 @@
         </div>
       </div>
     </div>
+
+
+    <!-- 店Threads最新投稿（営業時間・料金の直下） -->
+    <section class="threads-latest" id="threads-latest" aria-labelledby="threads-latest-heading">
+      <div class="container">
+        <div class="threads-latest-head">
+          <h2 class="threads-latest-title" id="threads-latest-heading">店の最新投稿</h2>
+          <span class="threads-latest-label">THREADS @bar.moja</span>
+        </div>
+        <div class="threads-latest-box">
+          <blockquote class="text-post-media" data-text-post-permalink="https://www.threads.com/@bar.moja/post/DhdCGzlj2SI?utm_source=th_embed&amp;utm_campaign=threads_api" data-text-post-version="0" id="ig-tp-bar-moja-latest" style="background:#FFF; border-width:1px; border-style:solid; border-color:#00000026; border-radius:16px; max-width:540px; margin:1px; min-width:270px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);" data-theme="light"><a class="threads-latest-fallback" href="https://www.threads.com/@bar.moja/post/DhdCGzlj2SI?utm_source=th_embed&amp;utm_campaign=threads_api" target="_blank" rel="noopener noreferrer">Threadsで見る<small>読み込めない時は、こちらから開けます</small></a></blockquote>
+        </div>
+      </div>
+    </section>
 
     <!-- 2. こんな日があります -->
     <section class="section section--kinari" id="days">
@@ -2662,6 +2728,35 @@
         sections.forEach(function (sec) {
           observer.observe(sec);
         });
+      }
+    })();
+  </script>
+
+  <script>
+    /* 店Threads最新投稿：公式埋め込みを、近づいた時にだけ読み込む */
+    (function () {
+      var target = document.getElementById("threads-latest");
+      if (!target) return;
+      var loaded = false;
+      function loadThreadsEmbed() {
+        if (loaded) return;
+        loaded = true;
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.threads.com/embed.js";
+        script.charset = "utf-8";
+        document.body.appendChild(script);
+      }
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            observer.disconnect();
+            loadThreadsEmbed();
+          }
+        }, { rootMargin: "400px 0px" });
+        observer.observe(target);
+      } else {
+        loadThreadsEmbed();
       }
     })();
   </script>
