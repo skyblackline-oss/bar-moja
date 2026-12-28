@@ -837,6 +837,13 @@
     .event-mini-title { font-weight: 600; }
     .event-mini-time { color: var(--ink-muted); font-size: 0.88rem; }
     .event-mini-note { margin: 12px 0 0; font-size: 0.88rem; color: var(--ink-muted); }
+    /* 今週の予定カード内のイベンター表示と𝕏 QR */
+    .ticket-eventer { margin: 2px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 0.86rem; color: var(--ink-muted); line-height: 1.7; }
+    .ticket-eventer-name { color: var(--sumi); }
+    .ticket-eventer a { color: var(--bordeaux); border-bottom: 1px solid var(--brass-line); padding-bottom: 1px; white-space: nowrap; }
+    .ticket-eventer-qr { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; padding: 6px 6px 4px; background: #fff; border: 1px solid var(--rule); border-radius: 6px; color: var(--ink-muted); font-size: 0.72rem; line-height: 1.4; text-decoration: none; }
+    .ticket-eventer-qr:hover { border-color: var(--sumi); color: var(--sumi); }
+    .ticket-eventer-qr-img { display: block; width: 76px; height: 76px; }
 
     /* 3. 近い予定 (Ticket / Calendar stub style) */
     .schedule-controls {
@@ -2095,6 +2102,14 @@
           <button type="button" class="filter-btn" data-filter="normal" aria-pressed="false">通常営業</button>
         </div>
 
+        <!-- イベンター対応表（週次自動更新用）：今週の予定カードには、別欄を作らず、その日の催しのイベンター名と確認済み𝕏リンクをカード内に小さく組み込むこと。イベンターがいる日は、そのイベンターの𝕏プロフィールへ飛ぶQRコード（リンク付き・小さく）もカード内に表示すること。QRは外部サービスに頼らずローカル生成（segno、誤り訂正M、余白4モジュール）し、生成物は ~/workspace/bar-moja-homepage/qr/x-<ハンドル>.svg に置く。HTMLへはSVGをそのまま埋め込み、読み取り確認（zxing-cpp等でURL一致）をしてから使うこと。イベンターがいない日・𝕏未確認の日にはQRを出さない。確認できない主催者は推測で入れない。
+          茶見世まいかい花／玫瑰花茶館（薔薇さん）／𝕏 @maikaika_cha https://x.com/maikaika_cha
+          プラモバー／がんだむちゃん／𝕏 @cortlove4 https://x.com/cortlove4
+          資格勉強バー／ブラとと（ブラックととろ）／𝕏 @btororotororo https://x.com/btororotororo
+          有馬記念！競馬カフェ／昼はブラとと（ブラックととろ）がいる（主催と断定しない）／𝕏 @btororotororo https://x.com/btororotororo
+          常筆文芸部WEBエディタ体験会／ハルトマン／𝕏 @yoidorehrt https://x.com/yoidorehrt
+          闇の工藤の一日店長／闇の工藤／𝕏リンクなし（QRなし）
+        -->
         <!-- SCHEDULE:WEEK:START -->
         <div class="ticket-grid" id="scheduleList">
           <article class="ticket-card" data-kind="normal" data-date="2026-12-28">
@@ -2117,6 +2132,7 @@
               <h3 class="ticket-title">茶見世　まいかい花</h3>
               <p class="ticket-note">お茶の日の営業です（企画・お茶）12:00〜0:00</p>
               <p class="ticket-eventer">イベンター：<span class="ticket-eventer-name">玫瑰花茶館（薔薇さん）</span> <a href="https://x.com/maikaika_cha" target="_blank" rel="noopener noreferrer">𝕏 @maikaika_cha</a></p>
+              <a class="ticket-eventer-qr" href="https://x.com/maikaika_cha" target="_blank" rel="noopener noreferrer" aria-label="玫瑰花茶館（薔薇さん）の𝕏 @maikaika_cha へのQRコード"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" class="ticket-eventer-qr-img" aria-hidden="true" focusable="false"><g transform="scale(4)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#1a1a1a" d="M4 4.5h7m1 0h4m2 0h3m1 0h7m-25 1h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h3m1 0h3m-17 1h1m3 0h1m1 0h4m1 0h2m4 0h5m2 0h1m-25 1h1m1 0h1m4 0h1m1 0h1m4 0h3m2 0h3m1 0h1m-24 1h3m2 0h4m3 0h1m2 0h1m2 0h1m2 0h2m-23 1h1m3 0h2m3 0h2m3 0h2m1 0h2m1 0h1m1 0h2m-23 1h6m3 0h3m2 0h1m1 0h2m2 0h4m-25 1h1m1 0h1m4 0h3m2 0h1m1 0h3m3 0h1m2 0h1m-22 1h2m2 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h4m-21 1h1m2 0h1m2 0h1m2 0h1m2 0h1m3 0h3m1 0h2m-24 1h3m3 0h1m2 0h2m1 0h1m2 0h8m-15 1h4m1 0h2m1 0h1m3 0h1m-21 1h7m1 0h4m4 0h1m1 0h1m1 0h1m-21 1h1m5 0h1m2 0h3m2 0h3m3 0h5m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h7m-23 1h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h3m2 0h3m-25 1h1m1 0h3m1 0h1m2 0h6m2 0h2m2 0h1m1 0h1m-24 1h1m5 0h1m3 0h1m3 0h2m2 0h6m-24 1h7m1 0h1m3 0h1m2 0h1m1 0h1m4 0h3"/></g></svg><span>𝕏 QR</span></a>
             </div>
           </article>
 
