@@ -838,11 +838,11 @@
     .event-mini-time { color: var(--ink-muted); font-size: 0.88rem; }
     .event-mini-note { margin: 12px 0 0; font-size: 0.88rem; color: var(--ink-muted); }
     /* 今週の予定カード内のイベンター表示と𝕏 QR */
-    .ticket-eventer { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; margin: 2px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 0.86rem; color: var(--ink-muted); line-height: 1.7; }
-    .ticket-eventer-text { flex: 1 1 auto; min-width: 0; }
+    .ticket-eventer { display: flex; align-items: center; gap: 6px 10px; flex-wrap: nowrap; margin: 2px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 0.86rem; color: var(--ink-muted); line-height: 1.7; }
+    .ticket-eventer-text { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
     .ticket-eventer-name { color: var(--sumi); }
     .ticket-eventer a { color: var(--bordeaux); border-bottom: 1px solid var(--brass-line); padding-bottom: 1px; white-space: nowrap; }
-    .ticket-eventer-qr { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 auto; padding: 0; background: transparent; border: none; border-bottom: none; color: var(--ink-muted); font-size: 0.95rem; line-height: 1.4; text-decoration: none; }
+    .ticket-eventer-qr { display: inline-flex; flex: none; align-items: center; gap: 6px; margin: 0; padding: 0; background: transparent; border: none; border-bottom: none; color: var(--ink-muted); font-size: 0.95rem; line-height: 1.4; text-decoration: none; }
     .ticket-eventer-qr:hover { color: var(--sumi); opacity: 0.85; }
     .ticket-eventer-qr-img { display: block; width: 56px; height: 56px; }
 
@@ -2103,7 +2103,7 @@
           <button type="button" class="filter-btn" data-filter="normal" aria-pressed="false">通常営業</button>
         </div>
 
-        <!-- イベンター対応表（週次自動更新用）：今週の予定カードには、別欄を作らず、その日の催しのイベンター名と確認済み𝕏リンクをカード内に小さく組み込むこと。イベンターがいる日は、そのイベンターの𝕏プロフィールへ飛ぶQRコード（リンク付き・小さく）もカード内に表示すること。QRは外部サービスに頼らずローカル生成（segno、誤り訂正M、余白4モジュール）し、生成物は ~/workspace/bar-moja-homepage/qr/x-<ハンドル>.svg に置く。HTMLへはSVGをそのまま埋め込み、読み取り確認（zxing-cpp等でURL一致）をしてから使うこと。イベンターがいない日・𝕏未確認の日にはQRを出さない。確認できない主催者は推測で入れない。QRは名前の横に小さく（56px目安）、下地は白くせずカード地色に合わせる（SVGの白背景を入れず透明にし、黒い部分だけを地色の上に描く。余白も地色）。説明は「𝕏」だけ。
+        <!-- イベンター対応表（週次自動更新用）：今週の予定カードには、別欄を作らず、その日の催しのイベンター名と確認済み𝕏リンクをカード内に小さく組み込むこと。イベンターがいる日は、そのイベンターの𝕏プロフィールへ飛ぶQRコード（リンク付き・小さく）もカード内に表示すること。QRは外部サービスに頼らずローカル生成（segno、誤り訂正M、余白4モジュール）し、生成物は ~/workspace/bar-moja-homepage/qr/x-<ハンドル>.svg に置く。HTMLへはSVGをそのまま埋め込み、読み取り確認（zxing-cpp等でURL一致）をしてから使うこと。イベンターがいない日・𝕏未確認の日にはQRを出さない。確認できない主催者は推測で入れない。QRは名前の横に小さく（56px目安）、下地は白くせずカード地色に合わせる（SVGの白背景を入れず透明にし、黒い部分だけを地色の上に描く。余白も地色）。説明は「𝕏」だけ。QRは名前の真横（名前・𝕏アカウント表示のすぐ隣、同じ行）に置き、行の右端に離して置かないこと。名前が長くて真横に収まらない場合は、名前側を2行にするかQRの位置をずらして、スマホ幅でも横はみ出し・重なりなく自然に見える形にすること（.ticket-eventer は flex-wrap: nowrap、.ticket-eventer-text は flex: 0 1 auto で折り返し、QRは flex: none）。
           茶見世まいかい花／玫瑰花茶館（薔薇さん）／𝕏 @maikaika_cha https://x.com/maikaika_cha
           プラモバー／がんだむちゃん／𝕏 @cortlove4 https://x.com/cortlove4
           資格勉強バー／ブラとと（ブラックととろ）／𝕏 @btororotororo https://x.com/btororotororo
